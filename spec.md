@@ -74,18 +74,21 @@ Un tablero de una sola pantalla. A la izquierda, MAYBE y los filtros. En el cent
 58. Como operador, quiero que ningún agente escriba el tablero, para que el registro lo lleve solo la persona.
 59. Como operador, quiero abrir el tablero en esta PC sin contraseña mientras no haya un MVP desplegado, para usarlo en local.
 60. Como operador, quiero poner en la tarea el enlace a su issue de GitHub cuando ya exista, para saltar del tablero al trabajo.
+61. Como cualquier persona con la dirección, quiero abrir el tablero publicado sin contraseña, para leerlo.
+62. Como operador, quiero el primer corte con la navegación, la densidad y la tipografía de X, en tema oscuro y en tema claro, para recorrer las tres zonas.
 
 ## Implementation Decisions
 
 - La página es React. La herramienta de build y de desarrollo es Vite+. El registro y el despliegue son Cloudflare. No hay otro camino.
 - El registro es D1, en el plan Workers Free. La página sale de assets estáticos. Cada carga hace pocas consultas. El plan de 5 USD queda fuera mientras esos topes alcancen.
-- Hasta un MVP viable el tablero corre solo en esta PC, con el mismo esquema que tendrá en Cloudflare. Quien usa la máquina puede abrirlo. No hay contraseña ni otro producto de Cloudflare. La puerta pública se decide al desplegar.
+- Hasta un MVP viable el tablero corre solo en esta PC, con el mismo esquema que tendrá en Cloudflare. Quien usa la máquina puede abrirlo. Al publicarlo en el Workers Free plan, la dirección queda abierta: quien la tenga lee el tablero. No hay contraseña ni otro producto de Cloudflare. La edición sigue a mano.
 - Hay cuatro registros. Ideas: texto y fecha y hora de escritura. Carriles: nombre, si está libre, título, PM, escritorio del PM, estado, etapa y fecha de apertura. Tareas: carril, título, enlace al issue si existe, y fase. Encargos: tarea, rol (WK, RV u OS), tool y escritorio.
 - El PM y su escritorio viven en el carril. No hay tabla de escritorios ni un número atado a un tool.
 - Al cerrar, el carril vivo queda libre y una copia de la tarjeta pasa al histórico con la fecha de cierre. Esa copia no se edita. El timeline de abiertos no la muestra.
 - El timeline de abiertos ordena por la fecha de apertura, el más nuevo arriba. El histórico ordena por la fecha de cierre, el más nuevo arriba. El centro muestra uno de los dos.
 - Estado, fase, rol, escritorio y tool son listas. Escritorio ofrece del 1 al 9, y vacío. Tool y PM salen de la misma lista de agentes, con los nombres de arriba, y la persona puede agregar uno.
 - Izquierda y derecha cambian la opción cuando el foco está en una lista. Arriba y abajo cambian de campo. En un texto, izquierda y derecha mueven el cursor. El ratón abre la misma lista.
+- El primer corte usa el lenguaje visual de X: navegación fácil, mucha densidad y tipografía legible, en tema oscuro y en tema claro. Izquierda, MAYBE y los filtros. Centro, el timeline. Derecha, el hueco.
 - El primer libre que se propone es el nombre libre más antiguo. Si no hay ninguno, promover incluye crear el nombre.
 - Una tarea con PR tiene dos encargos, WK y RV. Una trivial tiene uno, OS. La fase dice cuál está activo. Los encargos anotados no se borran al volver a EN CARRIL ni al pasar a DONE.
 - La costura es una: el tablero que la persona abre, lee y corrige. El registro no tiene otra puerta en este corte.
@@ -103,8 +106,6 @@ Un tablero de una sola pantalla. A la izquierda, MAYBE y los filtros. En el cent
 - Contar los pull requests de una tarea, o partir la tarea según cuántos tenga.
 - Fijar escritorios en la app. La costumbre de niri (orquestadores en el 2, WK en el 3, RV en el 4, OS en el 5) no se siembra.
 - Sembrar carriles con nombre.
-- El detalle visual de las tres zonas: tipo, color y espaciado.
-- La puerta de entrada cuando el MVP salga de esta PC.
 - Forks, TUI, Phoenix, Next completo, Angular, GitHub Pages, Notion y TickTick como casa del tablero.
 - Comentarios, likes y calendario de GitHub en un vault.
 - Mover ravn-trio, pj-template, rf-fleet o domina.
